@@ -1,0 +1,276 @@
+﻿<adonisControls:AdonisWindow
+    x:Class="BiliMusic.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:Controls="clr-namespace:BiliMusic.Controls"
+    xmlns:adonisControls="clr-namespace:AdonisUI.Controls;assembly=AdonisUI"
+    xmlns:adonisEx="clr-namespace:AdonisUI.Extensions;assembly=AdonisUI"
+    xmlns:adonisUi="clr-namespace:AdonisUI;assembly=AdonisUI"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Name="_MainWindow"
+    Width="800"
+    Height="600"
+    Icon="/res/AppIcon.ico"
+    IconVisibility="Collapsed"
+    TitleBarBackground="Transparent"
+    WindowStartupLocation="CenterScreen"
+    mc:Ignorable="d">
+
+    <adonisControls:AdonisWindow.Style>
+        <Style BasedOn="{StaticResource {x:Type adonisControls:AdonisWindow}}" TargetType="adonisControls:AdonisWindow">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsTitleBarVisible}" Value="False">
+                    <Setter Property="IconVisibility" Value="Collapsed" />
+                    <Setter Property="TitleVisibility" Value="Collapsed" />
+                    <Setter Property="TitleBarContent">
+                        <Setter.Value>
+                            <Grid>
+                                <StackPanel Margin="{adonisUi:Space 2}" Orientation="Horizontal">
+                                    <ContentControl
+                                        Height="20"
+                                        Focusable="False"
+                                        UseLayoutRounding="True">
+                                        <ContentControl.Style>
+                                            <Style TargetType="ContentControl">
+                                                <Setter Property="ContentTemplate" Value="{DynamicResource {x:Static adonisUi:Icons.AdonisUIFull}}" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsDark, ElementName=_MainWindow}" Value="True">
+                                                        <Setter Property="ContentTemplate" Value="{DynamicResource {x:Static adonisUi:Icons.AdonisUIDarkFull}}" />
+                                                        <Setter Property="Foreground" Value="White" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ContentControl.Style>
+                                    </ContentControl>
+                                </StackPanel>
+                            </Grid>
+                        </Setter.Value>
+                    </Setter>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </adonisControls:AdonisWindow.Style>
+
+
+    <adonisControls:AdonisWindow.TitleBarContent>
+        <Grid>
+            <StackPanel HorizontalAlignment="Right">
+                <ToggleButton
+                    x:Name="MiniModeToggle"
+                    Width="46"
+                    Height="28"
+                    Background="#0200FFFF"
+                    BorderThickness="0"
+                    Focusable="False"
+                    WindowChrome.IsHitTestVisibleInChrome="True">
+                    <Path
+                        Width="14"
+                        Data="F1 M 18.75 2.5 L 1.251068 2.5 L 1.251068 7.5 L 2.501068 7.5 L 2.501068 3.75 L 10.00061 3.75 L 10.00061 8.75 L 17.500153 8.75 L 17.500153 16.25 L 11.250458 16.25 L 11.250458 17.5 L 18.75 17.5 Z M 11.250458 7.5 L 11.250458 3.75 L 17.500153 3.75 L 17.500153 7.5 Z M 6.612091 11.25 L 1.251068 16.611328 L 2.13974 17.5 L 7.500763 12.138672 L 7.500763 16.25 L 8.75061 16.25 L 8.75061 10 L 2.501068 10 L 2.501068 11.25 Z "
+                        Fill="{DynamicResource {x:Static adonisUi:Brushes.ForegroundBrush}}"
+                        Stretch="Uniform" />
+                </ToggleButton>
+            </StackPanel>
+        </Grid>
+    </adonisControls:AdonisWindow.TitleBarContent>
+
+    <adonisControls:AdonisWindow.Content>
+        <Grid Background="{DynamicResource {x:Static adonisUi:Brushes.Layer0BackgroundBrush}}" WindowChrome.IsHitTestVisibleInChrome="True">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition x:Name="LeftBar" Width="260" />
+                <ColumnDefinition />
+                <ColumnDefinition x:Name="RightBar" Width="0" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition />
+                <RowDefinition Height="75" />
+            </Grid.RowDefinitions>
+            <Border Margin="0,-36,0,0" Background="{DynamicResource {x:Static adonisUi:Brushes.Layer1BackgroundBrush}}" />
+            <GridSplitter
+                Grid.Column="0"
+                Width="2"
+                Margin="0,-36,0,0"
+                HorizontalAlignment="Right"
+                Background="{DynamicResource {x:Static adonisUi:Brushes.Layer1BorderBrush}}"
+                DragIncrement="1"
+                MouseLeave="GridSplitter_MouseLeave"
+                MouseMove="GridSplitter_MouseMove" />
+            <Grid Margin="10,-30,20,10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Grid>
+                    <Grid Margin="0,20">
+                        <Image
+                            x:Name="_Logo"
+                            MaxHeight="48"
+                            Margin="30,0"
+                            HorizontalAlignment="Left"
+                            Source="{StaticResource AppIconDrawingImage}" />
+                        <StackPanel x:Name="_LogoText" Margin="100,0,0,0">
+                            <TextBlock
+                                FontFamily="{StaticResource NewYork}"
+                                FontSize="20"
+                                FontWeight="Bold"
+                                Foreground="{DynamicResource {x:Static adonisUi:Brushes.ForegroundBrush}}"
+                                Text="Bili" />
+                            <TextBlock
+                                FontFamily="{StaticResource NewYork}"
+                                FontSize="20"
+                                FontWeight="Bold"
+                                Foreground="{DynamicResource {x:Static adonisUi:Brushes.ForegroundBrush}}"
+                                Text="Music" />
+                        </StackPanel>
+                    </Grid>
+                    <Border
+                        Height="2"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Bottom"
+                        Background="{DynamicResource {x:Static adonisUi:Brushes.Layer1BorderBrush}}" />
+                </Grid>
+
+                <StackPanel Grid.Row="2">
+                    <ListBox x:Name="UserMenu" Margin="10">
+                        <ListBoxItem>
+                            <Controls:MenuBarItem
+                                x:Name="_account"
+                                Header="Account"
+                                Icon="􀉭" />
+                        </ListBoxItem>
+                        <ListBoxItem>
+                            <Controls:MenuBarItem Header="Search" Icon="􀊫" />
+                        </ListBoxItem>
+                    </ListBox>
+                    <Grid>
+                        <Border
+                            Height="2"
+                            VerticalAlignment="Top"
+                            Background="{DynamicResource {x:Static adonisUi:Brushes.Layer1BorderBrush}}" />
+                        <ListBox x:Name="SubMenu" Margin="10">
+                            <ListBoxItem>
+                                <Controls:MenuBarItem Header="Settings" Icon="􀍟" />
+                            </ListBoxItem>
+                            <ListBoxItem>
+                                <Controls:MenuBarItem Header="About" Icon="􀅴" />
+                            </ListBoxItem>
+                        </ListBox>
+                    </Grid>
+                </StackPanel>
+
+                <Grid Grid.Row="1">
+                    <ListBox x:Name="MainMenu" Margin="10">
+                        <ListBoxItem IsSelected="True">
+                            <Controls:MenuBarItem Header="Home" Icon="􀒼" />
+                        </ListBoxItem>
+                        <ListBoxItem>
+                            <Controls:MenuBarItem Header="Download" Icon="􀈧" />
+                        </ListBoxItem>
+                        <ListBoxItem>
+                            <Controls:MenuBarItem Header="Favorite" Icon="􀊴" />
+                        </ListBoxItem>
+                        <ListBoxItem>
+                            <Controls:MenuBarItem Header="History" Icon="􀐫" />
+                        </ListBoxItem>
+                        <ListBoxItem>
+                            <Controls:MenuBarItem Header="Following" Icon="􀉯" />
+                        </ListBoxItem>
+                        <ListBoxItem>
+                            <Controls:MenuBarItem Header="Playlist" Icon="􀏭" />
+                        </ListBoxItem>
+                    </ListBox>
+                </Grid>
+            </Grid>
+            <Grid
+                Grid.Column="1"
+                Margin="0,-36,0,0"
+                Background="{DynamicResource {x:Static adonisUi:Brushes.Layer0BackgroundBrush}}">
+                <Grid Margin="10,24,10,10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <TextBlock
+                        x:Name="PageName"
+                        Margin="10,0"
+                        FontFamily="{StaticResource NewYork}"
+                        FontSize="40"
+                        FontWeight="Bold"
+                        Foreground="{DynamicResource {x:Static adonisUi:Brushes.ForegroundBrush}}"
+                        Text="Home" />
+                    <Frame
+                        x:Name="MFrame"
+                        Grid.Row="1"
+                        Margin="0,0,-10,-10"
+                        NavigationUIVisibility="Hidden"
+                        Source="/Pages/Home.xaml" />
+                </Grid>
+            </Grid>
+
+            <Grid
+                x:Name="_PlayingList"
+                Grid.Column="2"
+                Margin="0,-36,0,0"
+                Visibility="Collapsed">
+                <Border
+                    Background="{DynamicResource {x:Static adonisUi:Brushes.Layer2BackgroundBrush}}"
+                    BorderBrush="{DynamicResource {x:Static adonisUi:Brushes.Layer1BorderBrush}}"
+                    BorderThickness="2,0,0,0" />
+                <Grid Margin="10,36,10,10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <TextBlock
+                        Margin="10,0,10,10"
+                        FontFamily="{StaticResource NewYork}"
+                        FontSize="30"
+                        FontWeight="Bold"
+                        Foreground="{DynamicResource {x:Static adonisUi:Brushes.ForegroundBrush}}"
+                        Text="Playlist" />
+                    <Controls:IScrollViewer Grid.Row="1">
+                        <StackPanel>
+                            <StackPanel x:Name="_Playinglist" />
+                            <Border Height="100" />
+                        </StackPanel>
+                    </Controls:IScrollViewer>
+                </Grid>
+                <Grid
+                    Margin="10"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Bottom">
+                    <Border
+                        Background="{DynamicResource {x:Static adonisUi:Brushes.Layer3BackgroundBrush}}"
+                        BorderBrush="{DynamicResource {x:Static adonisUi:Brushes.Layer3BorderBrush}}"
+                        BorderThickness="2"
+                        CornerRadius="00" />
+                    <StackPanel Orientation="Horizontal">
+                        <Button
+                            x:Name="_Add"
+                            Margin="10,10,5,10"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            Content="Add"
+                            FontFamily="{StaticResource SFPro}"
+                            FontSize="13" />
+                        <Button
+                            x:Name="_ClearPlayingList"
+                            Margin="5,10,10,10"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            Content="Clear List"
+                            FontFamily="{StaticResource SFPro}"
+                            FontSize="13" />
+                    </StackPanel>
+                </Grid>
+            </Grid>
+            <Controls:PlayingView
+                x:Name="Playing"
+                Grid.RowSpan="2"
+                Grid.ColumnSpan="3"
+                Visibility="Visible" />
+        </Grid>
+    </adonisControls:AdonisWindow.Content>
+</adonisControls:AdonisWindow>

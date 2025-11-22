@@ -1,0 +1,374 @@
+﻿<UserControl
+    x:Class="BiliMusic.Controls.PlayingView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:adonisControl="clr-namespace:AdonisUI.Controls;assembly=AdonisUI"
+    xmlns:adonisEx="clr-namespace:AdonisUI.Extensions;assembly=AdonisUI"
+    xmlns:adonisUi="clr-namespace:AdonisUI;assembly=AdonisUI"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:BiliMusic.Controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    mc:Ignorable="d">
+    <UserControl.Resources>
+        <Storyboard x:Key="ExpandView">
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="MainPlayView" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[3].(TranslateTransform.Y)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="0">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <CircleEase EasingMode="EaseOut" />
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="MainPlayView" Storyboard.TargetProperty="(UIElement.Opacity)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="1" />
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="CoverBG" Storyboard.TargetProperty="(UIElement.Opacity)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="0" />
+                <EasingDoubleKeyFrame KeyTime="00:00:01" Value="1" />
+            </DoubleAnimationUsingKeyFrames>
+            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="CollapseBtn" Storyboard.TargetProperty="(UIElement.Visibility)">
+                <DiscreteObjectKeyFrame KeyTime="00:00:00" Value="{x:Static Visibility.Visible}" />
+            </ObjectAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="ViewbarBG" Storyboard.TargetProperty="(UIElement.Opacity)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00.6000000" Value="0.6" />
+            </DoubleAnimationUsingKeyFrames>
+            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="MainPlayView" Storyboard.TargetProperty="(UIElement.Visibility)">
+                <DiscreteObjectKeyFrame KeyTime="00:00:00" Value="{x:Static Visibility.Visible}" />
+            </ObjectAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="Title" Storyboard.TargetProperty="(UIElement.Opacity)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="0" />
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="stackPanel" Storyboard.TargetProperty="(UIElement.Opacity)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00.3000000" Value="0" />
+            </DoubleAnimationUsingKeyFrames>
+        </Storyboard>
+        <Storyboard x:Key="CollapseView">
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="MainPlayView" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[3].(TranslateTransform.Y)">
+                <SplineDoubleKeyFrame KeyTime="00:00:00.1000000" Value="0" />
+                <SplineDoubleKeyFrame KeyTime="00:00:00.4000000" Value="200" />
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="MainPlayView" Storyboard.TargetProperty="(UIElement.Opacity)">
+                <SplineDoubleKeyFrame KeyTime="00:00:00.1000000" Value="1" />
+                <SplineDoubleKeyFrame KeyTime="00:00:00.4000000" Value="0" />
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="CoverBG" Storyboard.TargetProperty="(UIElement.Opacity)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00" Value="1" />
+                <SplineDoubleKeyFrame KeyTime="00:00:00.2000000" Value="0" />
+            </DoubleAnimationUsingKeyFrames>
+            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="CollapseBtn" Storyboard.TargetProperty="(UIElement.Visibility)">
+                <DiscreteObjectKeyFrame KeyTime="00:00:00" Value="{x:Static Visibility.Collapsed}" />
+            </ObjectAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="ViewbarBG" Storyboard.TargetProperty="(UIElement.Opacity)">
+                <SplineDoubleKeyFrame KeyTime="00:00:00" Value="0.6" />
+                <SplineDoubleKeyFrame KeyTime="00:00:00.2000000" Value="1" />
+            </DoubleAnimationUsingKeyFrames>
+            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="MainPlayView" Storyboard.TargetProperty="(UIElement.Visibility)">
+                <DiscreteObjectKeyFrame KeyTime="00:00:00.4000000" Value="{x:Static Visibility.Collapsed}" />
+            </ObjectAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="Title" Storyboard.TargetProperty="(UIElement.Opacity)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00.2000000" Value="0.995" />
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="stackPanel" Storyboard.TargetProperty="(UIElement.Opacity)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00.2000000" Value="1" />
+            </DoubleAnimationUsingKeyFrames>
+        </Storyboard>
+    </UserControl.Resources>
+    <Grid>
+        <Grid
+            x:Name="MainPlayView"
+            Opacity="0"
+            RenderTransformOrigin="0.5,0.5"
+            Visibility="Collapsed">
+            <Grid.RenderTransform>
+                <TransformGroup>
+                    <ScaleTransform />
+                    <SkewTransform />
+                    <RotateTransform />
+                    <TranslateTransform Y="200" />
+                </TransformGroup>
+            </Grid.RenderTransform>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="75" />
+            </Grid.RowDefinitions>
+            <Border Margin="0,-40,0,0" Background="{DynamicResource {x:Static adonisUi:Brushes.Layer0BackgroundBrush}}" />
+            <Image
+                x:Name="CoverBG"
+                Margin="-100,-100,-100,-75"
+                Opacity="0"
+                Stretch="UniformToFill">
+                <Image.Effect>
+                    <BlurEffect
+                        KernelType="Gaussian"
+                        Radius="100"
+                        RenderingBias="Performance" />
+                </Image.Effect>
+            </Image>
+            <Viewbox Margin="50" MaxHeight="400">
+                <Grid
+                    Margin="50"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                        <ColumnDefinition Width="40" />
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <Button
+                        Width="300"
+                        Height="300"
+                        Padding="0"
+                        adonisEx:CornerRadiusExtension.CornerRadius="20">
+                        <Button.Effect>
+                            <DropShadowEffect
+                                BlurRadius="40"
+                                Direction="-90"
+                                Opacity="0.3"
+                                ShadowDepth="20" />
+                        </Button.Effect>
+                        <Image
+                            x:Name="CoverEpend"
+                            Width="300"
+                            Height="300"
+                            Stretch="UniformToFill">
+                            <Image.Clip>
+                                <RectangleGeometry
+                                    RadiusX="20"
+                                    RadiusY="20"
+                                    Rect="0,0,300,300" />
+                            </Image.Clip>
+                        </Image>
+                    </Button>
+                    <StackPanel x:Name="MainPlayTextView" Grid.Column="2">
+                        <StackPanel.Effect>
+                            <DropShadowEffect
+                                BlurRadius="20"
+                                Direction="-90"
+                                Opacity="1"
+                                ShadowDepth="0" />
+                        </StackPanel.Effect>
+                        <TextBlock
+                            x:Name="ViewTitle"
+                            MaxWidth="600"
+                            FontFamily="{StaticResource SiYuan}"
+                            FontSize="64"
+                            Foreground="White"
+                            Text="Title"
+                            TextWrapping="Wrap" />
+                        <TextBlock
+                            x:Name="ViewUPName"
+                            MaxWidth="600"
+                            FontFamily="{StaticResource SiYuan}"
+                            FontSize="30"
+                            Foreground="White"
+                            Text="UP"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Grid>
+            </Viewbox>
+        </Grid>
+        <MediaElement
+            x:Name="Media"
+            LoadedBehavior="Manual"
+            UnloadedBehavior="Manual"
+            Visibility="Collapsed"
+            Volume="1" />
+        <Grid Height="75" VerticalAlignment="Bottom">
+            <Border
+                x:Name="ViewbarBG"
+                Background="{DynamicResource {x:Static adonisUi:Brushes.Layer2BackgroundBrush}}"
+                Opacity="1" />
+            <StackPanel Orientation="Horizontal">
+                <Grid
+                    Width="50"
+                    Height="50"
+                    Margin="12.5,0,10,0"
+                    VerticalAlignment="Center"
+                    Background="{DynamicResource {x:Static adonisUi:Brushes.Layer1HighlightBrush}}">
+                    <Button
+                        x:Name="ExpandBtn"
+                        Padding="0"
+                        Click="ExpandBtn_Click">
+                        <Grid>
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                FontFamily="{StaticResource SFPro}"
+                                FontSize="25"
+                                Foreground="{DynamicResource {x:Static adonisUi:Brushes.Layer1HighlightBorderBrush}}"
+                                Text="􀑪" />
+                            <Image
+                                x:Name="Cover"
+                                Width="50"
+                                Height="50"
+                                Stretch="UniformToFill" />
+                        </Grid>
+                    </Button>
+                    <Button
+                        x:Name="CollapseBtn"
+                        Padding="0"
+                        Click="CollapseBtn_Click"
+                        Visibility="Collapsed">
+                        <Grid>
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                FontFamily="{StaticResource SFPro}"
+                                FontSize="25"
+                                Foreground="{DynamicResource {x:Static adonisUi:Brushes.Layer1HighlightBorderBrush}}"
+                                Text="􀚍" />
+                            <Image
+                                Width="50"
+                                Height="50"
+                                Stretch="UniformToFill" />
+                        </Grid>
+                    </Button>
+                </Grid>
+
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock
+                        x:Name="Title"
+                        VerticalAlignment="Top"
+                        FontFamily="{StaticResource SiYuan}"
+                        FontSize="18"
+                        Foreground="{DynamicResource {x:Static adonisUi:Brushes.ForegroundBrush}}"
+                        Text="Title" />
+                    <StackPanel x:Name="stackPanel" Orientation="Horizontal">
+                        <Button
+                            x:Name="ShowVideoList"
+                            Padding="0"
+                            VerticalAlignment="Bottom"
+                            Background="Transparent"
+                            BorderBrush="Transparent"
+                            Click="ShowVideoList_Click">
+                            <TextBlock
+                                x:Name="UPName"
+                                FontFamily="{StaticResource PingFang}"
+                                FontSize="15"
+                                Foreground="{DynamicResource {x:Static adonisUi:Brushes.DisabledForegroundBrush}}"
+                                Text="UP" />
+                        </Button>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Orientation="Horizontal">
+                <Button
+                    x:Name="_PlayOptionSwitch"
+                    Width="40"
+                    Height="40"
+                    Margin="0,0,5,0"
+                    adonisEx:CornerRadiusExtension.CornerRadius="25"
+                    Content="􀊞"
+                    FontFamily="{StaticResource SFPro}"
+                    FontSize="16" />
+                <Button
+                    x:Name="_PreviousSong"
+                    Width="40"
+                    Height="40"
+                    adonisEx:CornerRadiusExtension.CornerRadius="25"
+                    Content="􀊎"
+                    FontFamily="{StaticResource SFPro}"
+                    FontSize="16" />
+                <Button
+                    x:Name="_Play"
+                    Width="50"
+                    Height="50"
+                    Margin="8"
+                    adonisEx:CornerRadiusExtension.CornerRadius="25"
+                    Content="􀊄"
+                    FontFamily="{StaticResource SFPro}"
+                    FontSize="24" />
+                <Button
+                    x:Name="_Loading"
+                    Width="50"
+                    Height="50"
+                    Margin="8"
+                    adonisEx:CornerRadiusExtension.CornerRadius="25"
+                    FontSize="24"
+                    Visibility="Collapsed">
+                    <ContentControl
+                        Width="24"
+                        Height="24"
+                        ContentTemplate="{DynamicResource {x:Static adonisUi:Templates.LoadingDots}}"
+                        Focusable="False"
+                        Foreground="{DynamicResource {x:Static adonisUi:Brushes.ForegroundBrush}}" />
+                </Button>
+                <Button
+                    x:Name="_Pause"
+                    Width="50"
+                    Height="50"
+                    Margin="8"
+                    adonisEx:CornerRadiusExtension.CornerRadius="25"
+                    Content="􀊆"
+                    FontFamily="{StaticResource SFPro}"
+                    FontSize="24"
+                    Visibility="Collapsed" />
+                <Button
+                    x:Name="_NextSong"
+                    Width="40"
+                    Height="40"
+                    Margin="0,0,5,0"
+                    adonisEx:CornerRadiusExtension.CornerRadius="25"
+                    Content="􀊐"
+                    FontFamily="{StaticResource SFPro}"
+                    FontSize="16" />
+                <Button
+                    x:Name="_Like"
+                    Width="40"
+                    Height="40"
+                    adonisEx:CornerRadiusExtension.CornerRadius="25"
+                    Content="􀊴"
+                    FontFamily="{StaticResource SFPro}"
+                    FontSize="16" />
+            </StackPanel>
+
+            <StackPanel
+                HorizontalAlignment="Right"
+                VerticalAlignment="Center"
+                Orientation="Horizontal">
+                <Button
+                    x:Name="_Volume"
+                    Grid.Row="1"
+                    Width="40"
+                    Height="40"
+                    Margin="5,0,0,0"
+                    adonisEx:CornerRadiusExtension.CornerRadius="20"
+                    Content="􀊩"
+                    FontFamily="{StaticResource SFPro}"
+                    FontSize="16" />
+                <ToggleButton
+                    x:Name="ViewList"
+                    Grid.Row="1"
+                    Width="40"
+                    Height="40"
+                    Margin="10"
+                    adonisEx:CornerRadiusExtension.CornerRadius="20"
+                    Content="􀋲"
+                    FontFamily="{StaticResource SFPro}"
+                    FontSize="16" />
+            </StackPanel>
+
+            <Border
+                Height="4"
+                Margin="0,-2"
+                VerticalAlignment="Top"
+                Background="{DynamicResource {x:Static adonisUi:Brushes.Layer1BorderBrush}}" />
+            <Slider
+                x:Name="Progress"
+                Height="20"
+                Margin="0,-10,0,0"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Top"
+                adonisEx:CornerRadiusExtension.CornerRadius="5"
+                BorderThickness="2"
+                Maximum="100"
+                Minimum="0"
+                RenderTransformOrigin="0.5,0.5" />
+        </Grid>
+    </Grid>
+</UserControl>
